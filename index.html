@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جامعة الإسماعيلية الجديدة الأهلية - نظام النتائج</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .university-name {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #1e3c72;
+            padding-bottom: 15px;
+        }
+
+        .university-name h1 {
+            color: #1e3c72;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .university-name h2 {
+            color: #2a5298;
+            font-size: 18px;
+            font-weight: normal;
+        }
+
+        .arabic-pattern {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2a5298;
+            font-size: 18px;
+            font-style: italic;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(30, 60, 114, 0.4);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        /* صفحة النتائج */
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #1e3c72;
+            padding-bottom: 15px;
+        }
+
+        .results-header h1 {
+            color: #1e3c72;
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        .student-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-right: 4px solid #1e3c72;
+        }
+
+        .student-info p {
+            margin: 10px 0;
+            color: #555;
+            font-size: 16px;
+        }
+
+        .student-info span {
+            color: #1e3c72;
+            font-weight: 700;
+            margin-right: 10px;
+            background: #e8f0fe;
+            padding: 3px 10px;
+            border-radius: 5px;
+        }
+
+        .subjects-results {
+            margin-bottom: 25px;
+        }
+
+        .subjects-results h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 20px;
+            border-bottom: 2px solid #2a5298;
+            padding-bottom: 5px;
+        }
+
+        .grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .grades-table thead {
+            background: #1e3c72;
+            color: white;
+        }
+
+        .grades-table th {
+            padding: 15px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .grades-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .grades-table tbody tr:hover {
+            background: #f5f5f5;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            min-width: 60px;
+        }
+
+        .grade-A { background: #27ae60; color: white; }
+        .grade-B { background: #2980b9; color: white; }
+        .grade-C { background: #f39c12; color: white; }
+        .grade-D { background: #e67e22; color: white; }
+        .grade-F { background: #c0392b; color: white; }
+
+        .grade-points {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .total-average {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .gpa-detail {
+            font-size: 16px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .logout-btn {
+            background: #c0392b;
+            margin-top: 20px;
+        }
+
+        .logout-btn:hover {
+            background: #a93226;
+            box-shadow: 0 5px 20px rgba(192, 57, 43, 0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .university-logo {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .university-logo span {
+            font-size: 40px;
+        }
+
+        .grade-distribution {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .grade-stat {
+            text-align: center;
+        }
+
+        .grade-stat .count {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e3c72;
+        }
+
+        .grade-stat .label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .student-id-badge {
+            background: #1e3c72;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            display: inline-block;
+            font-family: monospace;
+            direction: ltr;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="loginContainer">
+        <div class="university-logo">
+            <span>🏛️</span>
+        </div>
+        <div class="university-name">
+            <h1>جامعة الإسماعيلية الجديدة الأهلية</h1>
+            <h2>نظام نتائج الطلاب</h2>
+        </div>
+        <div class="arabic-pattern">
+            ✧ وَقُل رَّبِّ زِدْنِي عِلْمًا ✧
+        </div>
+        
+        <div class="form-group">
+            <label for="studentId">البريد الإلكتروني الجامعي</label>
+            <input type="email" id="studentId" placeholder="S240890@med.ninu.edu.eg" dir="ltr">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">كلمة المرور</label>
+            <input type="password" id="password" placeholder="أدخل كلمة المرور">
+        </div>
+        
+        <button onclick="login()">تسجيل الدخول</button>
+        <div class="error-message" id="errorMessage"></div>
+    </div>
+
+    <div class="container hidden" id="resultsContainer">
+        <div class="results-header">
+            <h1>جامعة الإسماعيلية الجديدة الأهلية</h1>
+            <p style="color: #2a5298; margin-top: 5px;">كلية الطب البشري - نتائج الفرقة الثانية</p>
+        </div>
+
+        <div class="student-info" id="studentInfo">
+            <!-- سيتم ملء بيانات الطالب هنا -->
+        </div>
+
+        <div class="subjects-results">
+            <h3>📊 نتائج المواد - الفصل الدراسي الثاني 2024</h3>
+            <table class="grades-table" id="gradesTable">
+                <thead>
+                    <tr>
+                        <th>المادة</th>
+                        <th>التقدير</th>
+                        <th>الرمز</th>
+                        <th>النقاط</th>
+                    </tr>
+                </thead>
+                <tbody id="subjectsList">
+                    <!-- سيتم عرض المواد هنا -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grade-distribution" id="gradeStats">
+            <!-- إحصائيات التقديرات -->
+        </div>
+
+        <div class="total-average" id="totalAverage">
+            <!-- سيتم عرض المعدل هنا -->
+        </div>
+
+        <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+    </div>
+
+    <script>
+        // قاعدة بيانات الطلاب (تم تعديلها حسب الطلب)
+        const studentsDatabase = {
+            'S240890@med.ninu.edu.eg': {
+                password: 'kh11111',
+                name: 'خالد أيمن عبد المرشدي عبد السلام',
+                department: 'كلية الطب البشري',
+                level: 'الفرقة الثانية',
+                subjects: [
+                    { name: 'Blood Course (الدم)', grade: 'C', points: 2.0, percentage: 68 },
+                    { name: 'Git Course (الجهاز الهضمي)', grade: 'B', points: 3.0, percentage: 82 },
+                    { name: 'Reproduction (التكاثر)', grade: 'B', points: 3.0, percentage: 79 },
+                    { name: 'CNS (الجهاز العصبي)', grade: 'D', points: 1.0, percentage: 62 }
+                ]
+            }
+        };
+
+        // دالة تحويل التقدير إلى كلاس مناسب
+        function getGradeClass(grade) {
+            switch(grade) {
+                case 'A': return 'grade-A';
+                case 'B': return 'grade-B';
+                case 'C': return 'grade-C';
+                case 'D': return 'grade-D';
+                default: return 'grade-F';
+            }
+        }
+
+        // دالة تحويل التقدير إلى وصف
+        function getGradeDescription(grade) {
+            switch(grade) {
+                case 'A': return 'امتياز';
+                case 'B': return 'جيد جداً';
+                case 'C': return 'جيد';
+                case 'D': return 'مقبول';
+                default: return 'ضعيف';
+            }
+        }
+
+        function login() {
+            const studentId = document.getElementById('studentId').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+
+            // التحقق من صحة البيانات
+            if (!studentId || !password) {
+                showError('الرجاء إدخال البريد الإلكتروني وكلمة المرور');
+                return;
+            }
+
+            // البحث عن الطالب في قاعدة البيانات
+            const student = studentsDatabase[studentId];
+
+            if (student && student.password === password) {
+                // تسجيل الدخول ناجح
+                errorMessage.style.display = 'none';
+                showResults(studentId, student);
+            } else {
+                showError('البريد الإلكتروني أو كلمة المرور غير صحيحة');
+            }
+        }
+
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            
+            // إخفاء الرسالة بعد 3 ثواني
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        function showResults(studentId, student) {
+            // إخفاء صفحة تسجيل الدخول وإظهار صفحة النتائج
+            document.getElementById('loginContainer').classList.add('hidden');
+            document.getElementById('resultsContainer').classList.remove('hidden');
+
+            // عرض معلومات الطالب
+            const studentInfo = document.getElementById('studentInfo');
+            studentInfo.innerHTML = `
+                <p><strong>الاسم:</strong> <span>${student.name}</span></p>
+                <p><strong>البريد الإلكتروني:</strong> <span class="student-id-badge">${studentId}</span></p>
+                <p><strong>الكلية:</strong> <span>${student.department}</span></p>
+                <p><strong>الفرقة:</strong> <span>${student.level}</span></p>
+            `;
+
+            // عرض المواد في الجدول
+            const subjectsList = document.getElementById('subjectsList');
+            subjectsList.innerHTML = '';
+            
+            let totalPoints = 0;
+            let totalHours = student.subjects.length; // نفترض أن كل مادة بـ 3 ساعات
+            
+            student.subjects.forEach(subject => {
+                totalPoints += subject.points * 3; // ضرب النقاط في عدد الساعات (3 ساعات لكل مادة)
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td style="text-align: right; font-weight: 500;">${subject.name}</td>
+                    <td>
+                        <span class="grade-badge ${getGradeClass(subject.grade)}">${getGradeDescription(subject.grade)}</span>
+                    </td>
+                    <td><strong>${subject.grade}</strong></td>
+                    <td>${subject.points.toFixed(1)}</td>
+                `;
+                subjectsList.appendChild(row);
+            });
+
+            // حساب المعدل التراكمي (GPA)
+            const gpa = (totalPoints / (totalHours * 3)).toFixed(2);
+            
+            // إحصائيات التقديرات
+            const gradeStats = document.getElementById('gradeStats');
+            const gradeCount = {
+                'A': 0, 'B': 0, 'C': 0, 'D': 0, 'F': 0
+            };
+            
+            student.subjects.forEach(subject => {
+                gradeCount[subject.grade]++;
+            });
+            
+            gradeStats.innerHTML = `
+                <div class="grade-stat">
+                    <div class="count">${gradeCount.A || 0}</div>
+                    <div class="label">امتياز (A)</div>
+                </div>
+                <div class="grade-stat">
+                    <div class="count">${gradeCount.B || 0}</div>
+                    <div class="label">جيد جداً (B)</div>
+                </div>
+                <div class="grade-stat">
+                    <div class="count">${gradeCount.C || 0}</div>
+                    <div class="label">جيد (C)</div>
+                </div>
+                <div class="grade-stat">
+                    <div class="count">${gradeCount.D || 0}</div>
+                    <div class="label">مقبول (D)</div>
+                </div>
+            `;
+
+            // عرض المعدل التراكمي
+            const totalAverage = document.getElementById('totalAverage');
+            
+            let academicStanding = '';
+            if (gpa >= 3.5) academicStanding = 'امتياز مع مرتبة الشرف';
+            else if (gpa >= 3.0) academicStanding = 'جيد جداً';
+            else if (gpa >= 2.5) academicStanding = 'جيد';
+            else if (gpa >= 2.0) academicStanding = 'مقبول';
+            else academicStanding = 'تحت الإنذار الأكاديمي';
+            
+            totalAverage.innerHTML = `
+                <div>📊 المعدل التراكمي (GPA): ${gpa} من 4.0</div>
+                <div class="gpa-detail">التقييم: ${academicStanding}</div>
+                <div style="font-size: 14px; margin-top: 10px;">إجمالي النقاط: ${totalPoints} من ${totalHours * 12}</div>
+            `;
+        }
+
+        function logout() {
+            // العودة لصفحة تسجيل الدخول
+            document.getElementById('loginContainer').classList.remove('hidden');
+            document.getElementById('resultsContainer').classList.add('hidden');
+            
+            // مسح الحقول
+            document.getElementById('studentId').value = '';
+            document.getElementById('password').value = '';
+            
+            // إخفاء أي رسائل خطأ
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        // إضافة مستمع للضغط على Enter في حقول الإدخال
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                login();
+            }
+        });
+
+        // التحقق من جلسة سابقة
+        window.onload = function() {
+            console.log('مرحباً بكم في نظام نتائج جامعة الإسماعيلية الجديدة الأهلية');
+        };
+    </script>
+</body>
+</html>
